@@ -1,20 +1,28 @@
-# FTC team website
+# Techno Tigers · FTC 9581
 
-A free, responsive team website designed for GitHub Pages.
+A static, responsive website for the Ravenscroft Techno Tigers. White, black, and blue reflect the team's 2026–2027 white tiger identity. The supplied logo is preserved unchanged.
 
-## Customize it
+## Pages
 
-The team name, number, story, competition history, photos, Instagram, mailing
-list, and join form are already included. Update the robot details and replace
-the sponsor placeholders as the season develops.
+Home, Team, Robot, Outreach, Season, Sponsors, Contact, Resource Hub, Open Source, Botfolio, and Gallery. Every page shares the same header and footer. Resources expands to the resource hub, open source, Botfolio, and gallery. Mobile navigation, gallery filters, enlarged photo previews, and FAQ disclosures work without a framework.
 
-Edit colors at the top of `styles.css`. Add team images in an `images` folder and reference them from `index.html`.
+## Editing
 
-## Publish with GitHub Pages
+1. Edit content and shared navigation in `scripts/build-site.mjs`.
+2. Run `node scripts/build-site.mjs` to regenerate the 11 root HTML files.
+3. Change the design in `styles.css` and interactions in `script.js`.
+4. Add approved images to `images/`.
 
-1. Push these files to a public GitHub repository.
-2. Open **Settings → Pages** in that repository.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)`, then save.
+The generated HTML is committed directly; hosting does not need Node or a build step. Do not edit generated pages without updating the generator, or those changes will be replaced on the next build.
 
-The site will be available at `https://USERNAME.github.io/REPOSITORY/`. For the shorter `https://USERNAME.github.io/` address, name the repository exactly `USERNAME.github.io`.
+See `CONTENT_CHECKLIST.md` for the next roster, sponsor, contact, robot, and event details to add. Current-season placeholders are clearly labeled. Historical portfolio claims are labeled by season. There is no contact-form backend or payment collection; the existing social and Google Forms links are retained.
+
+## Preview and checks
+
+Run `node scripts/serve.mjs` and open `http://127.0.0.1:4173`. You can also open `index.html` directly. Google Fonts are optional; local fallback fonts are defined.
+
+`node scripts/check-site.cjs` runs responsive checks with Playwright at 1440, 768, 390, and 320 pixels. Set `PLAYWRIGHT_MODULE` to an installed Playwright package and optionally `BROWSER_PATH` to a Chromium browser executable. Checks cover internal links, anchors, images, navigation, gallery filters/lightbox, FAQ interaction, and JavaScript errors. Screenshots and results go to `output/site-review/`.
+
+## GitHub Pages
+
+Serve the repository root from the chosen GitHub Pages branch. The site uses relative URLs and works at a domain root or a repository subpath. Push the generated HTML together with the stylesheet, JavaScript, and assets when ready to publish. Local research and generated review output are excluded from version control.

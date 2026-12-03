@@ -1,0 +1,8 @@
+# Keep editor tooling out of the published GitHub Pages site.
+exclude:
+  - scripts
+  - CONTENT_CHECKLIST.md
+  - README.md
+  - FTC_Outreach_Collection
+  - output
+  - node_modules
